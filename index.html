@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Piso WiFi Locations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    h2 {
+      text-align: center;
+      padding: 10px;
+      background: #263238;
+      color: #fff;
+      margin: 0;
+    }
+    #map { height: 90vh; }
+  </style>
+</head>
+<body>
+
+<h2>📶 Piso WiFi Locations</h2>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+  // Center map between the 2 locations
+  var map = L.map('map').setView([6.2139, 124.8192], 17);
+
+  // OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  // Piso WiFi Location 1
+  L.marker([6.2140, 124.8197]).addTo(map)
+    .bindPopup("<b>Piso WiFi #1</b><br>Available 24/7");
+
+  // Piso WiFi Location 2
+  L.marker([6.2138, 124.8187]).addTo(map)
+    .bindPopup("<b>Piso WiFi #2</b><br>Near residential area");
+
+</script>
+
+</body>
+</html>
